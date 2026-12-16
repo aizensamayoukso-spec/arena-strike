@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<title>Arena Strike</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 30% 20%,#1d2a55,#0b1020 70%);color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;align-items:center;justify-content:center;gap:5vh;padding:0 6vw;box-sizing:border-box}
+  img{height:min(48vh,48vw);border-radius:22%;box-shadow:0 2vh 6vh #0008}
+  h1{margin:0 0 1vh;font-size:min(7vh,7vw)}
+  p{margin:.5vh 0;opacity:.8;font-size:min(3.4vh,3.6vw)}
+  button{margin-top:2vh;background:#ff7a3d;color:#fff;border:0;border-radius:14px;padding:1.6vh 4vh;font-size:min(3.6vh,4vw);font-weight:700}
+  #status{font-size:min(3vh,3vw);opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="icon-512.png" alt="Arena Strike icon">
+  <div>
+    <h1>Arena Strike</h1>
+    <p>Test page: the game files will be added here.</p>
+    <p id="status">Checking...</p>
+    <button id="install" style="display:none">Install the game</button>
+    <p id="hint" style="display:none">iPhone: Share, then Add to Home Screen.</p>
+  </div>
+</div>
+<script src="pwa.js"></script>
+<script>
+(function(){
+  var s=document.getElementById('status'), b=document.getElementById('install');
+  s.textContent = navigator.onLine ? 'Online' : 'Offline mode works!';
+  window.addEventListener('online',function(){s.textContent='Online'});
+  window.addEventListener('offline',function(){s.textContent='Offline mode works!'});
+  function show(){ if(window.isInstallable && window.isInstallable()) b.style.display='inline-block'; }
+  window.addEventListener('installable',show); show();
+  b.onclick=function(){ window.installApp(); b.style.display='none'; };
+  if(/iPhone|iPad/.test(navigator.userAgent)) document.getElementById('hint').style.display='block';
+})();
+</script>
+</body>
+</html>
